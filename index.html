@@ -440,6 +440,9 @@ footer a{color:#dfe9e3}
       <li><figure style="margin:0"><img src="photos/black-lab-beanie.jpg" alt="Brooke in a blue beanie with a black lab in the pines" loading="lazy" decoding="async" width="600" height="750"><figcaption>Mountain days</figcaption></figure></li>
       <li><figure style="margin:0"><img src="photos/river-walk.jpg" alt="Brooke kneeling by a river with a tan senior dog" loading="lazy" decoding="async" width="600" height="750"><figcaption>River walks</figcaption></figure></li>
       <li><figure style="margin:0"><img src="photos/golden-puppy.jpg" alt="Brooke kissing a golden retriever puppy" loading="lazy" decoding="async" width="600" height="750"><figcaption>Puppy care</figcaption></figure></li>
+      <li><figure style="margin:0"><img src="photos/cavapoo-hello.jpg" alt="A small apricot cavapoo trotting up with a happy, open-mouthed grin" loading="lazy" decoding="async" width="600" height="750"><figcaption>Happy hellos</figcaption></figure></li>
+      <li><figure style="margin:0"><img src="photos/doodle-pals.jpg" alt="A cavapoo and a big cream goldendoodle sharing chews on the living room rug" loading="lazy" decoding="async" width="600" height="750"><figcaption>Best buddies</figcaption></figure></li>
+      <li><figure style="margin:0"><img src="photos/doodle-stairs.jpg" alt="A fluffy cream goldendoodle heading down the deck stairs to the yard" loading="lazy" decoding="async" width="600" height="750"><figcaption>Yard time</figcaption></figure></li>
       <li><figure style="margin:0"><img src="photos/calico-cat.jpg" alt="A calico cat relaxing on a blanket" loading="lazy" decoding="async" width="600" height="750"><figcaption>Cats too</figcaption></figure></li>
       <li><figure style="margin:0"><img src="photos/road-trip.jpg" alt="Brooke in the car with a senior dog in a red bandana in the back seat" loading="lazy" decoding="async" width="600" height="750"><figcaption>Road trips</figcaption></figure></li>
       <li><figure style="margin:0"><img src="photos/doodle-porch.jpg" alt="A goldendoodle sitting on a front porch" loading="lazy" decoding="async" width="600" height="750"><figcaption>Porch sitting</figcaption></figure></li>
@@ -492,6 +495,7 @@ footer a{color:#dfe9e3}
       <div class="contact">
         <span>Prefer to call or text? <span class="ph" data-fill="phone" data-link="tel">Brooke's phone</span></span>
         <span>Email: <span class="ph" data-fill="email" data-link="mailto">Brooke's email</span></span>
+        <span id="careRow" hidden>Already booked? <a id="careLink" href="#">Send Brooke your pet and home details</a></span>
       </div>
     </div>
     <form id="form" novalidate>
@@ -525,7 +529,7 @@ footer a{color:#dfe9e3}
   <div class="wrap">
     <div><b style="font-family:Sora,sans-serif;font-size:17px">Brooke Aguilera</b><br>Dog and house sitting in Castle Rock, Colorado</div>
     <div><span class="ph" data-fill="phone" data-link="tel">Brooke's phone</span> &nbsp;·&nbsp; <span class="ph" data-fill="email" data-link="mailto">Brooke's email</span></div>
-    <div>&copy; <span id="yr">2026</span> Brooke Aguilera</div>
+    <div>&copy; <span id="yr">2026</span> Brooke Aguilera &nbsp;·&nbsp; <a href="care/">Stay Desk</a></div>
   </div>
 </footer>
 
@@ -544,7 +548,8 @@ const SITE = {
   experience: "15 years caring for dogs and cats",
   insurance: "",
   leadTime: "", meetFee: "", meds: "", otherPets: "", weather: "", payment: "",
-  photo: "photos/dachshund-puppy.jpg"
+  photo: "photos/dachshund-puppy.jpg",
+  clientForm: ""          /* her client form link from Stay Desk ("Copy just the link"); shows "Already booked?" in Request a booking */
 };
 
 const $ = s => document.querySelector(s);
@@ -563,6 +568,7 @@ for (const el of document.querySelectorAll("[data-fill]")) {
   }
 }
 if (SITE.photo) { const p = $("#photo"); p.innerHTML = ""; const i = new Image(); i.src = SITE.photo; i.alt = "Brooke Aguilera holding a dachshund puppy"; i.style.cssText = "width:100%;height:100%;object-fit:cover;object-position:50% 28%;position:absolute;inset:0"; p.appendChild(i); }
+if (/^https:\/\/[^\s"<>]+#to=/.test(SITE.clientForm)) { $("#careLink").href = SITE.clientForm; $("#careRow").hidden = false; }
 if (SITE.launched) {
   document.documentElement.classList.add("launched");
   const f = $(".facts"); if (f && !f.querySelector("li")) f.remove();

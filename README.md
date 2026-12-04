@@ -28,6 +28,7 @@ hidden automatically at launch, and the preview banner disappears.
 | insurance | Insured or bonded, if so |
 | leadTime, meetFee, meds (injections?), otherPets, weather, payment | FAQ answers (payment methods and cancellation policy for direct bookings) |
 | formEndpoint | Where booking requests go (see below) |
+| clientForm | Her Stay Desk client form link (optional; see Stay Desk below) |
 
 Also have Brooke confirm the drafted copy: what each service includes, the toddler
 "sidekick" note in About and the FAQ, the three-step process, and the neighborhood list.
@@ -53,3 +54,16 @@ her Rover/Nextdoor/Facebook profiles if she has them.
 ## Pointing the domain
 Not done. Waiting on Josh's yes. Typical steps: host the folder, then add the host's DNS
 records for brookeaguilera.com (and www) at Porkbun.
+
+## Stay Desk (`care/`)
+Brooke's private app for each booking, at `care/` (linked as "Stay Desk" in the footer).
+Clients fill in their pet and home details once; Brooke gets a care sheet, daily checklist,
+ready-to-send texts and calendar reminders. Client details are encrypted to her phone and never
+stored online. See `care/README.md`.
+After she sets it up, she can paste her client form link (Stay Desk, "Copy just the link") into
+`clientForm` in `SITE`. The booking section then shows "Already booked? Send Brooke your pet
+and home details".
+
+## Photos added Dec 4
+`cavapoo-hello.jpg`, `doodle-pals.jpg`, `doodle-stairs.jpg`: photos Brooke took of a client's
+dogs, cropped so no house, fence or neighborhood shows, and saved without location data.
